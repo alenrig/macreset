@@ -19,7 +19,6 @@ homebrew_installed_packages:
   - hashicorp/tap/terraform
   - hashicorp/tap/terraform-ls
   - helm
-  - herdr
   - krew
   - kubectl
   - kustomize
@@ -60,7 +59,6 @@ homebrew_cask_apps:
   - freelens
   - ghostty
   - google-drive
-  - herdr-app
   - hiddenbar
   - home-assistant
   - monitorcontrol
@@ -213,8 +211,8 @@ dockitems_persist:
   - name: "Visual Studio Code"
     path: "/Applications/Visual Studio Code.app/"
     pos: 8
-  - name: "Herdr"
-    path: "/Applications/Herdr.app/"
+  - name: "Orca"
+    path: "/Applications/Orca.app/"
     pos: 9
   - name: "Freelens"
     path: "/Applications/Freelens.app/"
