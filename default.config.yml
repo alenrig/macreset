@@ -9,6 +9,7 @@ homebrew_installed_packages:
   - ansible
   - ansible-lint
   - cmake
+  - crane
   - cue
   - flux-build
   - fluxcd/tap/flux
@@ -59,6 +60,7 @@ homebrew_cask_apps:
   - freelens
   - ghostty
   - google-drive
+  - handy
   - hiddenbar
   - home-assistant
   - monitorcontrol
