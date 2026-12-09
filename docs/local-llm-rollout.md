@@ -1,14 +1,14 @@
 # Local Pi rollout and rollback
 
 The playbook installs Ollama and Pi on the Mac, downloads
-`qwen3-coder:30b` with a 64K context window as an optional local model.
+`inkling-2-mini` with a 64K context window as an optional local model.
 Pi defaults to `openai/gpt-6.1-terra` with medium thinking on the host and low
 thinking in sandboxes. For the local-model
 checks below, set these overrides in `config.yml`:
 
 ```yaml
 pi_default_provider: ollama
-pi_default_model: qwen3-coder:30b
+pi_default_model: inkling-2-mini
 pi_default_thinking_level: medium
 ```
 
