@@ -43,6 +43,7 @@ homebrew_cask_uninstalled_apps:
   - google-chrome
   - iterm2
   - logitune
+  - shottr
   - t3-code
   - utm
 
@@ -72,7 +73,6 @@ homebrew_cask_apps:
   - ollama-app
   - omnissa-horizon-client
   - openlogi
-  - shottr
   - snapzy
   - stablyai/orca/orca
   - transmission
