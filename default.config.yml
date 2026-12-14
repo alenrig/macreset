@@ -73,6 +73,7 @@ homebrew_cask_apps:
   - omnissa-horizon-client
   - openlogi
   - shottr
+  - snapzy
   - stablyai/orca/orca
   - transmission
   - visual-studio-code
