@@ -50,8 +50,8 @@ homebrew_cask_uninstalled_apps:
 homebrew_cask_appdir: /Applications
 homebrew_cask_apps:
   - anydesk
-  - bettercmdtab
   - balenaetcher
+  - bettercmdtab
   - bruno
   - chatgpt
   - codex
@@ -74,6 +74,7 @@ homebrew_cask_apps:
   - ollama-app
   - omnissa-horizon-client
   - openlogi
+  - raycast
   - snapzy
   - stablyai/orca/orca
   - transmission
