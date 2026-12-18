@@ -85,44 +85,13 @@ local_llm_model: inkling-2-mini
 local_llm_context_length: 65536
 
 pi_default_provider: openai
-pi_default_model: gpt-6.2-astra
+pi_default_model: gpt-6.3-astra
 pi_default_thinking_level: low
-pi_packages:
-  - git:github.com/DietrichGebert/ponytail
 
 flux_agent_skills:
   - gitops-knowledge
   - gitops-repo-audit
   - gitops-cluster-debug
-
-matt_pocock_agent_skills:
-  # Engineering
-  - ask-matt
-  - code-review
-  - codebase-design
-  - diagnosing-bugs
-  - domain-modeling
-  - grill-with-docs
-  - implement-spec
-  - implement
-  - improve-codebase-architecture
-  - prototype
-  - research
-  - retro
-  - setup-matt-pocock-skills
-  - tdd
-  - to-spec
-  - to-tickets
-  - triage
-  - wayfinder
-  # Productivity
-  - grill-me
-  - grilling
-  - handoff
-  - teach
-  - to-questionnaire
-  - wait-what
-  - writing-for-agents
 
 mas_uninstalled_apps:
   - name: "GarageBand"
