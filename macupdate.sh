@@ -18,9 +18,9 @@ fi
 # Refresh both launchers for standalone updates and macreset runs.
 mise dot apply --force "$HOME/bin/macreset" "$HOME/bin/macupdate"
 
-mise bootstrap --update --upgrade --skip-dirty
+mise bootstrap --yes --update --upgrade --skip-dirty
 # On a fresh Mac, the first package pass may have installed mas itself.
-mise bootstrap packages apply --manager mas
+mise bootstrap packages apply --manager mas --yes
 mise install
 mise skills upgrade
 mise skills sync
