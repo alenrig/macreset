@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$(realpath "$0")")"
+export MISE_YES=1
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
 brew update
