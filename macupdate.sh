@@ -15,6 +15,9 @@ if [[ -z ${GITHUB_TOKEN:-} && -z ${GH_TOKEN:-} && -z ${MISE_GITHUB_CREDENTIAL_CO
   export MISE_GITHUB_CREDENTIAL_COMMAND='gh auth token --hostname github.com'
 fi
 
+# Refresh both launchers for standalone updates and macreset runs.
+mise dot apply --force "$HOME/bin/macreset" "$HOME/bin/macupdate"
+
 mise bootstrap --update --upgrade --skip-dirty
 # On a fresh Mac, the first package pass may have installed mas itself.
 mise bootstrap packages apply --manager mas
@@ -23,3 +26,7 @@ mise skills upgrade
 mise skills sync
 mise skills ls
 mise bootstrap status
+
+mole clean
+mole optimize
+mole purge

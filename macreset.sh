@@ -33,6 +33,4 @@ if [[ ! -e "$HOME/Developer/dotfiles" && ! -L "$HOME/Developer/dotfiles" ]]; the
   fi
 fi
 
-# Replace only the old launchers, retaining mise backups of conflicting files.
-mise dot apply --force "$HOME/bin/macreset" "$HOME/bin/macupdate"
 exec ./macupdate.sh
