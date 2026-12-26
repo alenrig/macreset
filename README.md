@@ -1,46 +1,36 @@
 # macreset
 
-A project for fast Mac system reinstallation without TimeCapsule, but with most important things.
+Set up and update an Apple Silicon Mac with [mise bootstrap](https://mise.jdx.dev/bootstrap.html).
+The machine configuration lives in [mise.toml](mise.toml).
 
-## Herdr sandboxes
+## First run
 
-A normal `ansible-playbook main.yml` run configures **new** Herdr Docker
-Sandboxes to launch Codex with `gpt-5.6-sol`, low reasoning, and YOLO permissions
-(`--dangerously-bypass-approvals-and-sandbox`). The working repository is
-bind-mounted read-write at the same path inside the sandbox, not copied or
-cloned: agent edits immediately change the host checkout.
+Sign in to the Mac App Store and make sure your SSH key can access
+`alenrig/dotfiles`. Clone the repository somewhere permanent:
 
-The launcher automatically trusts only the current repository root (or current
-working directory outside Git) for that Codex invocation. It does not change
-host Codex trust settings. Existing sandboxes and credentials remain in place.
+```sh
+git clone git@github.com:alenrig/macreset.git ~/Developer/macreset
+cd ~/Developer/macreset
+./macreset.sh
+```
 
-Override `herdr_sbx_agent_kind`, `herdr_sbx_codex_model`, or
-`herdr_sbx_codex_reasoning_effort` in `config.yml` to change these defaults.
-The playbook still installs host Pi and Ollama and pulls `inkling-2-mini`.
-Pi defaults to `openai/gpt-6.1-terra` with medium thinking on the host and low
-thinking in new Pi sandboxes. Override `pi_default_provider`, `pi_default_model`,
-`pi_default_thinking_level` (host), or `herdr_sbx_pi_thinking_level` (sandbox)
-in `config.yml` if needed. Host Pi also loads the Ponytail package; override
-`pi_packages` to change the managed package list. Pi installs missing packages
-on startup. Authenticate with
-OpenAI through Pi's `/login`; credentials are not managed by Ansible.
-Set `herdr_sbx_agent_kind: pi` to opt into the Pi sandbox adapter.
+Review the configuration before running it: **the Dock list replaces all pinned
+application tiles**. If Apple Command Line Tools installation opens, finish it
+and retry. The script installs Homebrew and mise if missing, trusts the checkout,
+links both commands into `~/bin`, and runs the update. Existing files at those
+two command paths are backed up by mise.
 
-For Codex sandboxes, the Herdr role now ensures a global sbx OpenAI credential
-exists before writing the launcher configuration. Existing sbx OAuth or API-key
-credentials are preserved. On first setup, it opens the host browser for OpenAI
-OAuth; complete the login within five minutes. New sandboxes created through
-Herdr then use sbx's host-managed authentication without an in-sandbox login.
-No host Codex or Pi auth files are copied or mounted.
+## Everyday use
 
-For headless setup, first run `sbx secret set openai --oauth` interactively on
-the host, or provision an API key with `sbx secret set openai`. Set
-`herdr_sbx_codex_authenticate: false` in `config.yml` to manage authentication
-yourself (for example, with a non-OpenAI provider). Check mode inspects credential
-presence but never starts login. The Pi adapter does not run this Codex setup.
-See the [authentication research](docs/sandbox-auth-research.md) for sources,
-alternatives, and credential-isolation tradeoffs.
+Open a new Zsh session. Run `macupdate` to apply the current checkout or
+`macreset` to repeat setup. Keep the checkout in place: the commands and global
+tool configuration link back to it. To pick up changes from GitHub:
 
-Read the [local Pi checklist](docs/local-llm-rollout.md) before opting in.
-The [maintenance guide](docs/local-llm-maintenance.md) covers local model
-changes and recovery.
+```sh
+cd ~/Developer/macreset
+git pull --ff-only
+macupdate
+```
+
+See [Configuration and troubleshooting](docs/configuration.md) for local
+overrides, preview commands, and migration notes.

@@ -1,0 +1,156 @@
+[settings]
+experimental = true
+
+[settings.skills]
+auto_sync = true
+dirs = ["~/.agents/skills", "~/.cursor/skills"]
+
+[skills]
+gitops-knowledge = { source = "github:fluxcd/agent-skills" }
+gitops-repo-audit = { source = "github:fluxcd/agent-skills" }
+gitops-cluster-debug = { source = "github:fluxcd/agent-skills" }
+
+[bootstrap.mise_shell_activate]
+zshenv = "shims"
+
+[bootstrap.packages]
+"brew:mas" = "latest"
+"brew:cmake" = "latest"
+"brew:crane" = "latest"
+"brew:cue" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:fluxcd/tap/flux" = "latest"
+"brew:glab" = "latest"
+"brew:glow" = "latest"
+"brew:go" = "latest"
+"brew:gopls" = "latest"
+"brew:hashicorp/tap/terraform" = "latest"
+"brew:hashicorp/tap/terraform-ls" = "latest"
+"brew:helm" = "latest"
+"brew:krew" = "latest"
+"brew:kubectl" = "latest"
+"brew:kustomize" = "latest"
+"brew:llmfit" = "latest"
+"brew:minikube" = "latest"
+"brew:mole" = "latest"
+"brew:neovim" = "latest"
+"brew:ollama" = "latest"
+"brew:openjdk" = "latest"
+"brew:opentofu" = "latest"
+"brew:pdm" = "latest"
+"brew:uv" = "latest"
+"brew:virtctl" = "latest"
+"brew:yt-dlp" = "latest"
+
+"brew-cask:doodlescheduling/flux-build/flux-build" = "latest"
+"brew-cask:anydesk" = "latest"
+"brew-cask:balenaetcher" = "latest"
+"brew-cask:bettercmdtab" = "latest"
+"brew-cask:bruno" = "latest"
+"brew-cask:chatgpt" = "latest"
+"brew-cask:codex" = "latest"
+"brew-cask:cursor" = "latest"
+"brew-cask:dbeaver-community" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:docker/tap/sbx" = "latest"
+"brew-cask:firefox" = "latest"
+"brew-cask:freelens" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:google-drive" = "latest"
+"brew-cask:handy" = "latest"
+"brew-cask:hiddenbar" = "latest"
+"brew-cask:home-assistant" = "latest"
+"brew-cask:monitorcontrol" = "latest"
+"brew-cask:musescore" = "latest"
+"brew-cask:notion" = "latest"
+"brew-cask:obs" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:ollama-app" = "latest"
+"brew-cask:omnissa-horizon-client" = "latest"
+"brew-cask:openlogi" = "latest"
+"brew-cask:snapzy" = "latest"
+"brew-cask:stablyai/orca/orca" = "latest"
+"brew-cask:transmission" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:voov-meeting" = "latest"
+"brew-cask:zoom" = "latest"
+
+"mas:1631624924" = "latest" # Final Cut Pro
+"mas:1615087040" = "latest" # Logic Pro
+"mas:497799835" = "latest" # Xcode
+"mas:430255202" = "latest" # Mactracker
+"mas:1153157709" = "latest" # Speedtest
+"mas:425264550" = "latest" # Disk Speed Test
+"mas:1451685025" = "latest" # WireGuard
+"mas:747648890" = "latest" # Telegram
+"mas:1278508951" = "latest" # Trello
+"mas:963034692" = "latest" # Streaks
+"mas:1474335294" = "latest" # GoodLinks
+"mas:1529448980" = "latest" # Reeder
+"mas:937984704" = "latest" # Amphetamine
+"mas:932747118" = "latest" # Shadowrocket
+"mas:6444087613" = "latest" # VanyaVPN
+"mas:497714887" = "latest" # WebSSH
+"mas:1295203466" = "latest" # Windows App
+
+[bootstrap.repos]
+"~/.oh-my-zsh/custom/themes/dracula" = { url = "https://github.com/dracula/zsh.git" }
+"~/Developer/dotfiles" = { url = "ssh://git@github.com/alenrig/dotfiles.git", ref = "main" }
+"~/.config/ghostty/themes/drcl" = { url = "https://github.com/dracula/ghostty.git" }
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git" }
+"~/.vim/bundle/Vundle.vim" = { url = "https://github.com/VundleVim/Vundle.vim.git" }
+"~/.vim/bundle/auto-pairs" = { url = "https://github.com/jiangmiao/auto-pairs.git" }
+"~/.vim/bundle/nerdtree" = { url = "https://github.com/scrooloose/nerdtree.git" }
+"~/.vim/bundle/vim" = { url = "https://github.com/dracula/vim.git" }
+"~/.vim/bundle/vim-airline" = { url = "https://github.com/bling/vim-airline.git" }
+"~/.vim/bundle/vim-airline-themes" = { url = "https://github.com/vim-airline/vim-airline-themes.git" }
+"~/.vim/bundle/vim-commentary" = { url = "https://github.com/tpope/vim-commentary.git" }
+"~/.vim/bundle/vim-fugitive" = { url = "https://github.com/tpope/vim-fugitive.git" }
+"~/.vim/bundle/vim-indentwise" = { url = "https://github.com/jeetsukumaran/vim-indentwise.git" }
+"~/.vim/bundle/vim-plugin-ruscmd" = { url = "https://github.com/powerman/vim-plugin-ruscmd.git" }
+"~/.vim/bundle/vim-repeat" = { url = "https://github.com/tpope/vim-repeat.git" }
+"~/.vim/bundle/vim-surround" = { url = "https://github.com/tpope/vim-surround.git" }
+
+[dotfiles]
+"~/bin/macreset" = "macreset.sh"
+"~/bin/macupdate" = "macupdate.sh"
+"~/.zshenv/homebrew" = { line = 'export PATH="/opt/homebrew/bin:$PATH"', position = "prepend" }
+"~/.config/mise/conf.d/macreset.toml" = "config/tools.toml"
+"~/.oh-my-zsh/custom/themes/dracula.zsh-theme" = { source = "~/.oh-my-zsh/custom/themes/dracula/dracula.zsh-theme", mode = "copy", create_if_missing = true }
+"~/.pi/agent/settings.json/macreset" = { source = "config/settings.json", merge = true }
+"~/.pi/agent/models.json/macreset" = { source = "config/models.json", merge = true }
+"~/.gitconfig" = "~/Developer/dotfiles/.gitconfig"
+"~/.gitignore" = "~/Developer/dotfiles/.gitignore"
+"~/.vimrc" = "~/Developer/dotfiles/.vimrc"
+"~/.zshrc" = "~/Developer/dotfiles/.zshrc"
+"~/.zprofile" = "~/Developer/dotfiles/.zprofile"
+"~/.config/ghostty/config" = { content = "theme = dracula\nfont-family = Hack\nfont-size = 16\n" }
+
+[bootstrap.macos.launchd.agents.ollama]
+program = "/opt/homebrew/bin/ollama"
+args = ["serve"]
+run_at_load = true
+keep_alive = true
+environment = { OLLAMA_HOST = "127.0.0.1:11434", OLLAMA_CONTEXT_LENGTH = "65536" }
+stdout_path = "~/Library/Logs/macreset-ollama.log"
+stderr_path = "~/Library/Logs/macreset-ollama.log"
+
+[bootstrap.settings.macos.dock]
+# This replaces the Dock's application list.
+apps = [
+  "/Applications/Safari.app",
+  "/System/Applications/Mail.app",
+  "/System/Applications/Calendar.app",
+  "/System/Applications/Reminders.app",
+  "/System/Applications/Notes.app",
+  "/Applications/Ghostty.app",
+  "/Applications/WebSSH.app",
+  "/Applications/Visual Studio Code.app",
+  "/Applications/Orca.app",
+  "/Applications/Freelens.app",
+  "/Applications/Telegram.app",
+  "/System/Applications/Music.app",
+  "/System/Applications/iPhone Mirroring.app",
+]

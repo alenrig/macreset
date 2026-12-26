@@ -1,6 +1,9 @@
 .vscode/
+.DS_Store
+*.swp
+/mise.local.toml
 
-.ansible/
-inventory/
-
-config.yml
+# Keep old local setup data out of Git during migration.
+/.ansible/
+/inventory/
+/config.yml
